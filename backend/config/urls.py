@@ -14,9 +14,36 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path
+from cafeteria.views import usuario_actual
+
+# Vistas de autenticación JWT
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
 
 urlpatterns = [
+    # Panel de administración de Django
     path('admin/', admin.site.urls),
+
+    # Inicio de sesión: entrega access y refresh
+    path(
+        'api/auth/login/',
+        TokenObtainPairView.as_view(),
+        name='token_obtain_pair'
+    ),
+
+    # Renovación del token de acceso
+    path(
+        'api/auth/refresh/',
+        TokenRefreshView.as_view(),
+        name='token_refresh'
+    ),
+
+    path(
+        'api/me/', usuario_actual, 
+        name='usuario_actual'),
 ]
