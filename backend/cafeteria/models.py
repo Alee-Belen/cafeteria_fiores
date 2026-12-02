@@ -51,11 +51,12 @@ class Producto(models.Model):
 class Pedido(models.Model):
 
     ESTADOS = [
-        ('Pendiente', 'Pendiente'),
-        ('En preparación', 'En preparación'),
-        ('Listo', 'Listo'),
-        ('Entregado', 'Entregado'),
-    ]
+    ('Pendiente', 'Pendiente'),
+    ('En preparación', 'En preparación'),
+    ('Listo', 'Listo'),
+    ('Entregado', 'Entregado'),
+    ('Cancelado', 'Cancelado'),
+]
 
     cliente = models.ForeignKey(
         settings.AUTH_USER_MODEL,
