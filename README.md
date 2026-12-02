@@ -44,3 +44,15 @@ Me orientó en la creación de los modelos, serializadores, vistas y rutas para 
 
 Se verificó la creación de pedidos, el cálculo de los totales, el descuento y la devolución del stock, las restricciones de horario y anticipación, el límite de unidades, la disponibilidad de productos y los permisos según el rol. También se comprobó que los pedidos no puedan avanzar o retroceder incorrectamente entre estados.
 
+
+## Punto 5: Autenticación y navegación en React
+
+Implemente el inicio de sesión con mensajes de error cuando las credenciales son incorrectas.
+
+El sistema utiliza tokens JWT, los envía automáticamente en las peticiones y renueva el token de acceso cuando vence.
+
+También se implementaron rutas protegidas para clientes y encargados, mostrando un mensaje de acceso denegado cuando un cliente intenta ingresar al panel del encargado.
+
+El menú muestra el nombre del usuario, su rol y la opción para cerrar sesión.
+
+Cuando la renovación del token falla, el sistema elimina los tokens y devuelve al usuario al inicio de sesión.
