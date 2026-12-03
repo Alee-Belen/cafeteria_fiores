@@ -196,16 +196,12 @@ REST_FRAMEWORK = {
     # Cantidad máxima de elementos por página
     'PAGE_SIZE': 10,
 }
-
 # Orígenes autorizados para comunicarse con nuestra API
 CORS_ALLOWED_ORIGINS = [
-    origin.strip()
-    for origin in os.getenv(
-        'CORS_ALLOWED_ORIGINS',
-        'http://localhost:5173'
-    ).split(',')
-    if origin.strip()
+    'http://localhost:5173',
+    'https://cafeteria-fiores.vercel.app',
 ]
+
 
 # Configuración de los tokens JWT
 SIMPLE_JWT = {
