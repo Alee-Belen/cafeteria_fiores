@@ -31,11 +31,33 @@ function Catalogo({ agregarAlCarrito }) {
             api.get('categorias/'),
           ]);
 
-        setProductos(
-          Array.isArray(respuestaProductos.data)
-            ? respuestaProductos.data
-            : respuestaProductos.data.results || []
-        );
+        // Cargar todos los productos, incluyendo las páginas siguientes.
+        let todosLosProductos = [];
+        let siguientePagina = respuestaProductos.data;
+
+        while (siguientePagina) {
+          if (Array.isArray(siguientePagina)) {
+            todosLosProductos = siguientePagina;
+            break;
+          }
+
+          todosLosProductos = [
+            ...todosLosProductos,
+            ...(siguientePagina.results || []),
+          ];
+
+          if (siguientePagina.next) {
+            const siguienteRespuesta = await api.get(
+              siguientePagina.next
+            );
+
+            siguientePagina = siguienteRespuesta.data;
+          } else {
+            siguientePagina = null;
+          }
+        }
+
+        setProductos(todosLosProductos);
 
         setCategorias(
           Array.isArray(respuestaCategorias.data)
@@ -44,6 +66,7 @@ function Catalogo({ agregarAlCarrito }) {
         );
 
       } catch (error) {
+        console.error('Error al cargar catálogo:', error);
         setError('No se pudo cargar el catálogo. Inténtalo nuevamente.');
       } finally {
         setCargando(false);

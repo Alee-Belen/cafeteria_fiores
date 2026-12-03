@@ -194,7 +194,7 @@ REST_FRAMEWORK = {
         'rest_framework.pagination.PageNumberPagination',
 
     # Cantidad máxima de elementos por página
-    'PAGE_SIZE': 10,
+    'PAGE_SIZE': 20,
 }
 # Orígenes autorizados para comunicarse con nuestra API
 CORS_ALLOWED_ORIGINS = [

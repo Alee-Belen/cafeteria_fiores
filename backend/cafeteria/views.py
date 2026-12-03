@@ -1,3 +1,4 @@
+
 from datetime import datetime, timedelta
 from rest_framework import serializers
 
@@ -16,6 +17,7 @@ from .serializers import (
     ProductoSerializer,
     PedidoSerializer
 )
+
 
 # Consultar los datos del usuario que inició sesión
 @api_view(['GET'])
@@ -115,7 +117,6 @@ class ProductoViewSet(viewsets.ModelViewSet):
 # API para crear pedidos
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
-
 def crear_pedido(request):
 
     # El encargado no puede crear pedidos como cliente
@@ -286,6 +287,7 @@ def crear_pedido(request):
         status=status.HTTP_201_CREATED
     )
 
+
 # API para consultar el historial de pedidos del cliente
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
@@ -314,6 +316,13 @@ def mis_pedidos(request):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def cancelar_pedido(request, pedido_id):
+
+    # El encargado no puede cancelar pedidos como cliente
+    if request.user.is_staff:
+        return Response(
+            {'error': 'El encargado no puede cancelar pedidos de clientes.'},
+            status=status.HTTP_403_FORBIDDEN
+        )
 
     # Buscar solamente pedidos del cliente autenticado
     try:
@@ -364,6 +373,7 @@ def cancelar_pedido(request, pedido_id):
         status=status.HTTP_200_OK
     )
 
+
 # API para consultar los pedidos del día (encargado)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
@@ -393,10 +403,10 @@ def pedidos_del_dia(request):
 
     return Response(serializer.data, status=status.HTTP_200_OK)
 
+
 # API para cambiar el estado de un pedido (encargado)
 @api_view(['PATCH'])
 @permission_classes([IsAuthenticated])
-
 def cambiar_estado_pedido(request, pedido_id):
 
     # Solamente el encargado puede cambiar estados
