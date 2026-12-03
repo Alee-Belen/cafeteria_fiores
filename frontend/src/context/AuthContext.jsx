@@ -36,21 +36,39 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Iniciar sesión
-  const login = async (username, password) => {
+  
+const login = async (username, password) => {
+  try {
+    console.log('Paso 1: Enviando credenciales...');
+
     const respuesta = await api.post('auth/login/', {
       username,
       password,
     });
 
+    console.log('Paso 2: Tokens recibidos correctamente');
+
     localStorage.setItem('access', respuesta.data.access);
     localStorage.setItem('refresh', respuesta.data.refresh);
 
+    console.log('Paso 3: Consultando datos del usuario...');
+
     const usuarioRespuesta = await api.get('me/');
+
+    console.log('Paso 4: Usuario recibido:', usuarioRespuesta.data);
 
     setUsuario(usuarioRespuesta.data);
 
     return usuarioRespuesta.data;
-  };
+
+  } catch (error) {
+    console.error('Error en AuthContext:', error);
+    console.error('Respuesta:', error.response?.data);
+    console.error('Estado:', error.response?.status);
+
+    throw error;
+  }
+};
 
   // Cerrar sesión
   const logout = () => {

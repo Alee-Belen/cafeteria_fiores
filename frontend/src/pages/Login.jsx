@@ -26,7 +26,14 @@ function Login() {
         navigate('/cliente');
       }
     } catch (error) {
-      setError('Usuario o contraseña incorrectos.');
+      console.error('Error de inicio de sesión:', error);
+      console.error('Respuesta del servidor:', error.response?.data);
+      console.error('Estado HTTP:', error.response?.status);
+
+      setError(
+        error.response?.data?.detail ||
+        'Ocurrió un error al iniciar sesión.'
+      );
     } finally {
       setCargando(false);
     }

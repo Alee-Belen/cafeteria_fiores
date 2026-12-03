@@ -1,9 +1,7 @@
 import axios from 'axios';
 
 // Dirección de nuestra API Django
-const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/';
-
-// Conexión principal con Django
+const API_URL = 'https://cafeteria-fiores.onrender.com/api/';// Conexión principal con Django
 const api = axios.create({
   baseURL: API_URL,
   headers: {
