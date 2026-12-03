@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Catalogo from '../components/Catalogo';
 import api from '../services/api';
 import HistorialPedidos from '../components/HistorialPedidos';
+import './Cliente.css';
 
 function Cliente() {
   const [carrito, setCarrito] = useState([]);
@@ -111,89 +112,102 @@ function Cliente() {
   };
 
   return (
-    <div>
-      <h1>Bienvenido a Cafetería Fiores</h1>
+    <main className="cliente-container">
 
-      <h2>Panel del cliente</h2>
+      <section className="cliente-bienvenida">
+        <h1>¡Bienvenido a Cafetería Fiores!</h1>
+        <p>
+          Disfruta de nuestros productos y realiza tu pedido favorito.
+        </p>
+      </section>
 
-      <p>Consulta nuestro catálogo y realiza tus pedidos.</p>
+      <div className="cliente-contenido">
 
-      <h2>Carrito ({cantidadTotal})</h2>
+        <section className="cliente-seccion">
+          <h2>Nuestro catálogo</h2>
 
-      {carrito.length === 0 ? (
-        <p>Tu carrito está vacío.</p>
-      ) : (
-        carrito.map((producto) => (
-          <div key={producto.id}>
-            <p>
-              {producto.nombre} - Cantidad: {producto.cantidad}
-            </p>
+          <Catalogo agregarAlCarrito={agregarAlCarrito} />
+        </section>
 
-            <p>
-              Subtotal: {formatoPrecio(
-                producto.precio * producto.cantidad
-              )}
-            </p>
+        <section className="cliente-seccion cliente-carrito">
+          <h2>Mi carrito ({cantidadTotal})</h2>
+
+          {carrito.length === 0 ? (
+            <p>Tu carrito está vacío.</p>
+          ) : (
+            carrito.map((producto) => (
+              <div key={producto.id}>
+                <p>
+                  {producto.nombre} - Cantidad: {producto.cantidad}
+                </p>
+
+                <p>
+                  Subtotal: {formatoPrecio(
+                    producto.precio * producto.cantidad
+                  )}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => quitarDelCarrito(producto.id)}
+                >
+                  Quitar
+                </button>
+              </div>
+            ))
+          )}
+
+          <h3>Total: {formatoPrecio(totalPedido)}</h3>
+
+          <form onSubmit={confirmarPedido}>
+            <h3>Confirmar pedido</h3>
+
+            <label>Hora de retiro:</label>
+
+            <input
+              type="time"
+              min="08:00"
+              max="18:00"
+              value={horaRetiro}
+              onChange={(e) => {
+                e.target.setCustomValidity('');
+                setHoraRetiro(e.target.value);
+              }}
+              onInvalid={(e) => {
+                e.target.setCustomValidity(
+                  'El horario permitido es entre las 08:00 y las 18:00.'
+                );
+              }}
+              required
+            />
+
+            <label>Observación:</label>
+
+            <textarea
+              value={observacion}
+              onChange={(e) => setObservacion(e.target.value)}
+              placeholder="Observaciones opcionales"
+            />
 
             <button
-              onClick={() => quitarDelCarrito(producto.id)}
+              type="submit"
+              disabled={procesando || carrito.length === 0}
             >
-              Quitar
+              {procesando ? 'Confirmando...' : 'Confirmar pedido'}
             </button>
-          </div>
-        ))
-      )}
+          </form>
 
-      <h3>Total: {formatoPrecio(totalPedido)}</h3>
+          {mensaje && <p>{mensaje}</p>}
+        </section>
 
-      <form onSubmit={confirmarPedido}>
-        <h3>Confirmar pedido</h3>
+      </div>
 
-        <label>Hora de retiro:</label>
-   
-<input
-  type="time"
-  min="08:00"
-  max="18:00"
-  value={horaRetiro}
-  onChange={(e) => {
-    e.target.setCustomValidity('');
-    setHoraRetiro(e.target.value);
-  }}
-  onInvalid={(e) => {
-    e.target.setCustomValidity(
-      'El horario permitido es entre las 08:00 y las 18:00.'
-    )
-  }}
-  required
-/>
+      <section className="cliente-seccion cliente-historial">
+        <h2>Historial de pedidos</h2>
+        <HistorialPedidos />
+      </section>
 
-
-        <br />
-
-        <label>Observación:</label>
-
-        <textarea
-          value={observacion}
-          onChange={(e) => setObservacion(e.target.value)}
-          placeholder="Observaciones opcionales"
-        />
-
-        <br />
-
-        <button
-          type="submit"
-          disabled={procesando || carrito.length === 0}
-        >
-          {procesando ? 'Confirmando...' : 'Confirmar pedido'}
-        </button>
-      </form>
-
-      {mensaje && <p>{mensaje}</p>}
-
-      <Catalogo agregarAlCarrito={agregarAlCarrito} />
-      <HistorialPedidos />  
-    </div>
+    </main>
   );
 }
 

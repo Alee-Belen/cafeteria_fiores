@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import api from '../services/api';
+import './Encargado.css';
 
 function Encargado() {
   const [productos, setProductos] = useState([]);
@@ -12,9 +13,7 @@ function Encargado() {
   const [mensaje, setMensaje] = useState('');
   const [mensajePedidos, setMensajePedidos] = useState('');
 
-  // Guardar los errores de validación de cada campo.
   const [erroresFormulario, setErroresFormulario] = useState({});
-
   const [guardando, setGuardando] = useState(false);
   const [productoEditando, setProductoEditando] = useState(null);
   const [eliminando, setEliminando] = useState(null);
@@ -37,7 +36,6 @@ function Encargado() {
     }).format(precio);
   };
 
-  // Cargar todos los productos y categorías.
   const cargarDatos = async () => {
     try {
       setCargando(true);
@@ -81,14 +79,12 @@ function Encargado() {
     }
   };
 
-  // Cargar los pedidos realizados durante el día.
   const cargarPedidos = async () => {
     try {
       setCargandoPedidos(true);
       setMensajePedidos('');
 
       const respuesta = await api.get('pedidos-del-dia/');
-
       setPedidos(respuesta.data);
 
     } catch (error) {
@@ -106,7 +102,6 @@ function Encargado() {
     cargarPedidos();
   }, []);
 
-  // Actualizar los campos del formulario.
   const manejarCambio = (e) => {
     const { name, value, type, checked } = e.target;
 
@@ -115,14 +110,12 @@ function Encargado() {
       [name]: type === 'checkbox' ? checked : value,
     });
 
-    // Quitar el error del campo cuando se modifica.
     setErroresFormulario((erroresAnteriores) => ({
       ...erroresAnteriores,
       [name]: '',
     }));
   };
 
-  // Limpiar el formulario.
   const limpiarFormulario = () => {
     setFormulario({
       codigo: '',
@@ -137,7 +130,6 @@ function Encargado() {
     setErroresFormulario({});
   };
 
-  // Crear o editar un producto.
   const guardarProducto = async (e) => {
     e.preventDefault();
 
@@ -217,7 +209,6 @@ function Encargado() {
     }
   };
 
-  // Seleccionar un producto para editarlo.
   const editarProducto = (producto) => {
     setProductoEditando(producto.id);
 
@@ -236,7 +227,6 @@ function Encargado() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Eliminar un producto.
   const eliminarProducto = async (producto) => {
     const confirmar = window.confirm(
       `¿Estás seguro de eliminar el producto "${producto.nombre}"?`
@@ -268,7 +258,6 @@ function Encargado() {
     }
   };
 
-  // Avanzar el estado de un pedido.
   const avanzarEstado = async (pedido) => {
     const siguienteEstado = {
       'Pendiente': 'En preparación',
@@ -312,196 +301,264 @@ function Encargado() {
   };
 
   return (
-    <div>
-      <h1>Bienvenido a Cafetería Fiores</h1>
-      <h2>Panel del encargado</h2>
+    <main className="encargado-container">
 
-      <hr />
+      <header className="encargado-bienvenida">
+        <h1>Bienvenido a Cafetería Fiores</h1>
+        <p>Administra los productos y pedidos de tu cafetería.</p>
+      </header>
 
-      <h2>
-        {productoEditando ? 'Editar producto' : 'Crear producto'}
-      </h2>
+      <section className="encargado-seccion">
+        <h2>
+          {productoEditando ? 'Editar producto' : 'Crear producto'}
+        </h2>
 
-      <form onSubmit={guardarProducto}>
-        <label>Código:</label>
-        <input
-          name="codigo"
-          value={formulario.codigo}
-          onChange={manejarCambio}
-          placeholder="CAF-000"
-          required
-        />
-        {erroresFormulario.codigo && (
-          <p>{erroresFormulario.codigo}</p>
-        )}
+        <form onSubmit={guardarProducto}>
+          <div className="encargado-formulario">
 
-        <label>Nombre:</label>
-        <input
-          name="nombre"
-          value={formulario.nombre}
-          onChange={manejarCambio}
-          required
-        />
-        {erroresFormulario.nombre && (
-          <p>{erroresFormulario.nombre}</p>
-        )}
+            <div className="encargado-campo">
+              <label htmlFor="codigo">Código:</label>
+              <input
+                id="codigo"
+                name="codigo"
+                value={formulario.codigo}
+                onChange={manejarCambio}
+                placeholder="CAF-000"
+                required
+              />
+              {erroresFormulario.codigo && (
+                <p className="encargado-error">
+                  {erroresFormulario.codigo}
+                </p>
+              )}
+            </div>
 
-        <label>Categoría:</label>
-        <select
-          name="categoria"
-          value={formulario.categoria}
-          onChange={manejarCambio}
-          required
-        >
-          <option value="">Selecciona una categoría</option>
+            <div className="encargado-campo">
+              <label htmlFor="nombre">Nombre:</label>
+              <input
+                id="nombre"
+                name="nombre"
+                value={formulario.nombre}
+                onChange={manejarCambio}
+                required
+              />
+              {erroresFormulario.nombre && (
+                <p className="encargado-error">
+                  {erroresFormulario.nombre}
+                </p>
+              )}
+            </div>
 
-          {categorias.map((categoria) => (
-            <option key={categoria.id} value={categoria.id}>
-              {categoria.nombre}
-            </option>
-          ))}
-        </select>
-        {erroresFormulario.categoria && (
-          <p>{erroresFormulario.categoria}</p>
-        )}
-
-        <label>Precio:</label>
-        <input
-          type="number"
-          name="precio"
-          value={formulario.precio}
-          onChange={manejarCambio}
-          min="100"
-          max="20000"
-          required
-        />
-        {erroresFormulario.precio && (
-          <p>{erroresFormulario.precio}</p>
-        )}
-
-        <label>Stock:</label>
-        <input
-          type="number"
-          name="stock"
-          value={formulario.stock}
-          onChange={manejarCambio}
-          min="0"
-          required
-        />
-        {erroresFormulario.stock && (
-          <p>{erroresFormulario.stock}</p>
-        )}
-
-        <label>
-          <input
-            type="checkbox"
-            name="disponible"
-            checked={formulario.disponible}
-            onChange={manejarCambio}
-          />
-          Producto disponible
-        </label>
-        {erroresFormulario.disponible && (
-          <p>{erroresFormulario.disponible}</p>
-        )}
-
-        <button type="submit" disabled={guardando}>
-          {guardando
-            ? 'Guardando...'
-            : productoEditando
-              ? 'Guardar cambios'
-              : 'Crear producto'}
-        </button>
-
-        {productoEditando && (
-          <button type="button" onClick={limpiarFormulario}>
-            Cancelar edición
-          </button>
-        )}
-      </form>
-
-      {mensaje && <p>{mensaje}</p>}
-
-      <hr />
-
-      <h2>Lista de productos</h2>
-
-      {cargando ? (
-        <p>Cargando productos...</p>
-      ) : productos.length === 0 ? (
-        <p>No hay productos registrados.</p>
-      ) : (
-        productos.map((producto) => (
-          <article key={producto.id}>
-            <h3>{producto.nombre}</h3>
-            <p>Código: {producto.codigo}</p>
-            <p>Precio: {formatoPrecio(producto.precio)}</p>
-            <p>Stock: {producto.stock}</p>
-
-            <button
-              onClick={() => editarProducto(producto)}
-              disabled={eliminando === producto.id}
-            >
-              Editar
-            </button>
-
-            <button
-              onClick={() => eliminarProducto(producto)}
-              disabled={eliminando === producto.id}
-            >
-              {eliminando === producto.id
-                ? 'Eliminando...'
-                : 'Eliminar'}
-            </button>
-          </article>
-        ))
-      )}
-
-      <hr />
-
-      <h2>Pedidos del día</h2>
-
-      {mensajePedidos && <p>{mensajePedidos}</p>}
-
-      {cargandoPedidos ? (
-        <p>Cargando pedidos del día...</p>
-      ) : pedidos.length === 0 ? (
-        <p>No hay pedidos registrados durante el día.</p>
-      ) : (
-        pedidos.map((pedido) => (
-          <article key={pedido.id}>
-            <h3>Pedido #{pedido.id}</h3>
-
-            <p>
-              Fecha: {new Date(pedido.fecha).toLocaleString('es-CL')}
-            </p>
-
-            <p>Hora de retiro: {pedido.hora_retiro}</p>
-            <p>Estado: {pedido.estado}</p>
-            <p>Total: {formatoPrecio(pedido.total)}</p>
-
-            <h4>Productos:</h4>
-
-            {pedido.detalles.map((detalle) => (
-              <p key={detalle.id}>
-                {detalle.producto_nombre} x {detalle.cantidad}
-              </p>
-            ))}
-
-            {siguienteEstado[pedido.estado] && (
-              <button
-                onClick={() => avanzarEstado(pedido)}
-                disabled={actualizandoPedido === pedido.id}
+            <div className="encargado-campo">
+              <label htmlFor="categoria">Categoría:</label>
+              <select
+                id="categoria"
+                name="categoria"
+                value={formulario.categoria}
+                onChange={manejarCambio}
+                required
               >
-                {actualizandoPedido === pedido.id
-                  ? 'Actualizando...'
-                  : `Avanzar a ${siguienteEstado[pedido.estado]}`}
+                <option value="">Selecciona una categoría</option>
+
+                {categorias.map((categoria) => (
+                  <option key={categoria.id} value={categoria.id}>
+                    {categoria.nombre}
+                  </option>
+                ))}
+              </select>
+              {erroresFormulario.categoria && (
+                <p className="encargado-error">
+                  {erroresFormulario.categoria}
+                </p>
+              )}
+            </div>
+
+            <div className="encargado-campo">
+              <label htmlFor="precio">Precio:</label>
+              <input
+                id="precio"
+                type="number"
+                name="precio"
+                value={formulario.precio}
+                onChange={manejarCambio}
+                min="100"
+                max="20000"
+                required
+              />
+              {erroresFormulario.precio && (
+                <p className="encargado-error">
+                  {erroresFormulario.precio}
+                </p>
+              )}
+            </div>
+
+            <div className="encargado-campo">
+              <label htmlFor="stock">Stock:</label>
+              <input
+                id="stock"
+                type="number"
+                name="stock"
+                value={formulario.stock}
+                onChange={manejarCambio}
+                min="0"
+                required
+              />
+              {erroresFormulario.stock && (
+                <p className="encargado-error">
+                  {erroresFormulario.stock}
+                </p>
+              )}
+            </div>
+
+            <div className="encargado-campo">
+              <label className="encargado-checkbox">
+                <input
+                  type="checkbox"
+                  name="disponible"
+                  checked={formulario.disponible}
+                  onChange={manejarCambio}
+                />
+                Producto disponible
+              </label>
+              {erroresFormulario.disponible && (
+                <p className="encargado-error">
+                  {erroresFormulario.disponible}
+                </p>
+              )}
+            </div>
+
+          </div>
+
+          <div className="encargado-botones">
+            <button type="submit" disabled={guardando}>
+              {guardando
+                ? 'Guardando...'
+                : productoEditando
+                  ? 'Guardar cambios'
+                  : 'Crear producto'}
+            </button>
+
+            {productoEditando && (
+              <button
+                type="button"
+                className="encargado-boton-secundario"
+                onClick={limpiarFormulario}
+              >
+                Cancelar edición
               </button>
             )}
-          </article>
-        ))
-      )}
-    </div>
+          </div>
+        </form>
+
+        {mensaje && (
+          <p className="encargado-mensaje">{mensaje}</p>
+        )}
+      </section>
+
+      <section className="encargado-seccion">
+        <h2>Lista de productos</h2>
+
+        {cargando ? (
+          <p>Cargando productos...</p>
+        ) : productos.length === 0 ? (
+          <p>No hay productos registrados.</p>
+        ) : (
+          <div className="encargado-lista">
+            {productos.map((producto) => (
+              <article
+                className="encargado-tarjeta"
+                key={producto.id}
+              >
+                <h3>{producto.nombre}</h3>
+                <p>Código: {producto.codigo}</p>
+                <p>Precio: {formatoPrecio(producto.precio)}</p>
+                <p>Stock: {producto.stock}</p>
+
+                <div className="encargado-botones">
+                  <button
+                    onClick={() => editarProducto(producto)}
+                    disabled={eliminando === producto.id}
+                  >
+                    Editar
+                  </button>
+
+                  <button
+                    className="encargado-boton-eliminar"
+                    onClick={() => eliminarProducto(producto)}
+                    disabled={eliminando === producto.id}
+                  >
+                    {eliminando === producto.id
+                      ? 'Eliminando...'
+                      : 'Eliminar'}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="encargado-seccion">
+        <h2>Pedidos del día</h2>
+
+        {mensajePedidos && (
+          <p className="encargado-mensaje">{mensajePedidos}</p>
+        )}
+
+        {cargandoPedidos ? (
+          <p>Cargando pedidos del día...</p>
+        ) : pedidos.length === 0 ? (
+          <p>No hay pedidos registrados durante el día.</p>
+        ) : (
+          <div className="encargado-lista">
+            {pedidos.map((pedido) => (
+              <article
+                className="encargado-tarjeta"
+                key={pedido.id}
+              >
+                <h3>Pedido #{pedido.id}</h3>
+
+                <p>
+                  Fecha: {new Date(pedido.fecha).toLocaleString('es-CL')}
+                </p>
+
+                <p>Hora de retiro: {pedido.hora_retiro}</p>
+
+                <span className="encargado-estado">
+                  {pedido.estado}
+                </span>
+
+                <div className="encargado-pedido-productos">
+                  <h4>Productos</h4>
+
+                  {pedido.detalles.map((detalle) => (
+                    <p key={detalle.id}>
+                      {detalle.producto_nombre} x {detalle.cantidad}
+                    </p>
+                  ))}
+                </div>
+
+                <p>
+                  <strong>Total: {formatoPrecio(pedido.total)}</strong>
+                </p>
+
+                {siguienteEstado[pedido.estado] && (
+                  <button
+                    onClick={() => avanzarEstado(pedido)}
+                    disabled={actualizandoPedido === pedido.id}
+                  >
+                    {actualizandoPedido === pedido.id
+                      ? 'Actualizando...'
+                      : `Avanzar a ${siguienteEstado[pedido.estado]}`}
+                  </button>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+    </main>
   );
 }
 

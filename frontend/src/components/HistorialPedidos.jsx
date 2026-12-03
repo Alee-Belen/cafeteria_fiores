@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from 'react';
 import api from '../services/api';
+import './HistorialPedidos.css';
 
 function HistorialPedidos() {
   const [pedidos, setPedidos] = useState([]);
@@ -54,60 +56,86 @@ function HistorialPedidos() {
     }
   };
 
+  const formatoPrecio = (precio) =>
+    new Intl.NumberFormat('es-CL', {
+      style: 'currency',
+      currency: 'CLP',
+      maximumFractionDigits: 0,
+    }).format(precio);
+
   if (cargando) {
-    return <p>Cargando historial...</p>;
+    return (
+      <p className="historial-mensaje">
+        Cargando historial...
+      </p>
+    );
   }
 
   return (
-    <section>
-      <h2>Historial de pedidos</h2>
+    <section className="historial-contenedor">
 
-      {mensaje && <p>{mensaje}</p>}
+      {mensaje && (
+        <p className="historial-mensaje">{mensaje}</p>
+      )}
 
       {pedidos.length === 0 ? (
-        <p>Todavía no tienes pedidos.</p>
+        <p className="historial-mensaje">
+          Todavía no tienes pedidos.
+        </p>
       ) : (
-        pedidos.map((pedido) => (
-          <article key={pedido.id}>
-            <h3>Pedido #{pedido.id}</h3>
+        <div className="historial-lista">
 
-            <p>
-              Fecha: {new Date(pedido.fecha).toLocaleString('es-CL')}
-            </p>
+          {pedidos.map((pedido) => (
+            <article
+              className="historial-tarjeta"
+              key={pedido.id}
+            >
+              <h3>Pedido #{pedido.id}</h3>
 
-            <p>Hora de retiro: {pedido.hora_retiro}</p>
-
-            <p>Estado: {pedido.estado}</p>
-
-            <p>
-              Total: {new Intl.NumberFormat('es-CL', {
-                style: 'currency',
-                currency: 'CLP',
-                maximumFractionDigits: 0,
-              }).format(pedido.total)}
-            </p>
-
-            <h4>Productos:</h4>
-
-            {pedido.detalles.map((detalle) => (
-              <p key={detalle.id}>
-                {detalle.producto_nombre} x {detalle.cantidad}
+              <p className="historial-dato">
+                Fecha: {new Date(pedido.fecha).toLocaleString('es-CL')}
               </p>
-            ))}
 
-            {pedido.estado === 'Pendiente' && (
-              <button
-                onClick={() => cancelarPedido(pedido.id)}
-                disabled={procesando === pedido.id}
-              >
-                {procesando === pedido.id
-                  ? 'Cancelando...'
-                  : 'Cancelar pedido'}
-              </button>
-            )}
-          </article>
-        ))
+              <p className="historial-dato">
+                Hora de retiro: {pedido.hora_retiro}
+              </p>
+
+              <span className="historial-estado">
+                {pedido.estado}
+              </span>
+
+              <div className="historial-productos">
+                <h4>Productos</h4>
+
+                {pedido.detalles.map((detalle) => (
+                  <p key={detalle.id}>
+                    {detalle.producto_nombre} x {detalle.cantidad}
+                  </p>
+                ))}
+              </div>
+
+              <p className="historial-total">
+                Total: {formatoPrecio(pedido.total)}
+              </p>
+
+              {pedido.estado === 'Pendiente' && (
+                <button
+                  className="historial-cancelar"
+                  onClick={() => cancelarPedido(pedido.id)}
+                  disabled={procesando === pedido.id}
+                >
+                  {procesando === pedido.id
+                    ? 'Cancelando...'
+                    : 'Cancelar pedido'}
+                </button>
+              )}
+
+            </article>
+          ))}
+
+        </div>
       )}
+
     </section>
   );
 }

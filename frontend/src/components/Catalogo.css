@@ -1,0 +1,127 @@
+
+/* CONTROLES DE BÚSQUEDA Y CATEGORÍA */
+.catalogo-filtros {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.catalogo-filtros input,
+.catalogo-filtros select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #E8D8C3;
+  border-radius: 10px;
+  background: #FDFBF8;
+  color: #4B3028;
+  outline: none;
+}
+
+.catalogo-filtros input:focus,
+.catalogo-filtros select:focus {
+  border-color: #B98255;
+  box-shadow: 0 0 0 3px rgba(185, 130, 85, 0.15);
+}
+
+/* CUADRÍCULA DE PRODUCTOS */
+.catalogo-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+/* TARJETA DE PRODUCTO */
+.producto-tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: #FDFBF8;
+  border: 1px solid #E8D8C3;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.producto-tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(75, 48, 40, 0.12);
+}
+
+.producto-tarjeta h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  color: #4B3028;
+}
+
+.producto-codigo {
+  color: #88776B;
+  font-size: 13px;
+}
+
+.producto-precio {
+  margin: 12px 0;
+  color: #B98255;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.producto-stock {
+  margin-top: auto;
+  color: #477A50;
+  font-size: 14px;
+}
+
+.producto-agotado {
+  color: #B54747;
+  font-weight: 700;
+}
+
+/* BOTÓN AGREGAR */
+.producto-tarjeta button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #4B3028;
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.producto-tarjeta button:hover {
+  background: #795548;
+}
+
+/* MENSAJES */
+.catalogo-mensaje {
+  padding: 15px;
+  color: #88776B;
+  text-align: center;
+}
+
+/* PANTALLAS PEQUEÑAS */
+@media (max-width: 600px) {
+  .catalogo-filtros {
+    grid-template-columns: 1fr;
+  }
+
+  .catalogo-lista {
+    grid-template-columns: 1fr;
+  }
+}
+
+.catalogo-contenedor {
+  width: 100%;
+}
+
+.producto-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 95px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  background: #F7F1E8;
+  font-size: 42px;
+}

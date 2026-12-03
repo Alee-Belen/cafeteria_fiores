@@ -1,0 +1,102 @@
+
+/* LISTA DE PEDIDOS */
+.historial-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* TARJETA DE CADA PEDIDO */
+.historial-tarjeta {
+  padding: 22px;
+  background: #FDFBF8;
+  border: 1px solid #E8D8C3;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(75, 48, 40, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.historial-tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(75, 48, 40, 0.12);
+}
+
+.historial-tarjeta h3 {
+  margin-top: 0;
+  color: #4B3028;
+  font-size: 20px;
+}
+
+.historial-dato {
+  margin: 9px 0;
+  color: #88776B;
+  font-size: 14px;
+}
+
+.historial-total {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #E8D8C3;
+  color: #B98255;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* PRODUCTOS DEL PEDIDO */
+.historial-productos {
+  margin-top: 15px;
+  padding: 13px;
+  background: #F7F1E8;
+  border-radius: 10px;
+}
+
+.historial-productos h4 {
+  margin: 0 0 10px;
+  color: #4B3028;
+}
+
+.historial-productos p {
+  margin: 6px 0;
+  color: #795548;
+  font-size: 14px;
+}
+
+/* ESTADOS */
+.historial-estado {
+  display: inline-block;
+  margin: 8px 0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #FFF0D9;
+  color: #986943;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* BOTÓN CANCELAR */
+.historial-cancelar {
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px;
+  border: none;
+  border-radius: 9px;
+  background: #B54747;
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.historial-cancelar:hover {
+  background: #943838;
+}
+
+.historial-cancelar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* MENSAJES */
+.historial-mensaje {
+  padding: 12px;
+  color: #88776B;
+}

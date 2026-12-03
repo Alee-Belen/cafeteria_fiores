@@ -1,6 +1,7 @@
 
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import './Menu.css';
 
 function Menu() {
   const { usuario, logout } = useAuth();

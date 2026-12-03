@@ -1,0 +1,92 @@
+
+/* CONTENEDOR PRINCIPAL */
+.cliente-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 35px auto;
+  color: #4B3028;
+}
+
+/* BIENVENIDA */
+.cliente-bienvenida {
+  margin-bottom: 30px;
+}
+
+.cliente-bienvenida h1 {
+  margin-bottom: 8px;
+  font-size: 32px;
+  color: #4B3028;
+}
+
+.cliente-bienvenida p {
+  color: #88776B;
+  font-size: 16px;
+}
+
+/* DISTRIBUCIÓN CATÁLOGO Y CARRITO */
+.cliente-contenido {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+/* TARJETAS GENERALES */
+.cliente-seccion {
+  background: #FFFFFF;
+  padding: 25px;
+  border: 1px solid #E8D8C3;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(75, 48, 40, 0.09);
+}
+
+.cliente-seccion h2 {
+  margin-top: 0;
+  margin-bottom: 22px;
+  font-size: 23px;
+  color: #4B3028;
+}
+
+/* PRODUCTOS */
+.cliente-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+/* CARRITO */
+.cliente-carrito {
+  position: sticky;
+  top: 20px;
+}
+
+/* HISTORIAL */
+.cliente-historial {
+  margin-top: 25px;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+@media (max-width: 850px) {
+  .cliente-contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .cliente-carrito {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .cliente-container {
+    width: 94%;
+    margin: 20px auto;
+  }
+
+  .cliente-seccion {
+    padding: 18px;
+  }
+
+  .cliente-bienvenida h1 {
+    font-size: 26px;
+  }
+}

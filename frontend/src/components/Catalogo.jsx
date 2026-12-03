@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from 'react';
 import api from '../services/api';
+import './Catalogo.css';
 
 function Catalogo({ agregarAlCarrito }) {
   const [productos, setProductos] = useState([]);
@@ -30,16 +32,16 @@ function Catalogo({ agregarAlCarrito }) {
           ]);
 
         setProductos(
-  Array.isArray(respuestaProductos.data)
-    ? respuestaProductos.data
-    : respuestaProductos.data.results || []
-);
+          Array.isArray(respuestaProductos.data)
+            ? respuestaProductos.data
+            : respuestaProductos.data.results || []
+        );
 
-setCategorias(
-  Array.isArray(respuestaCategorias.data)
-    ? respuestaCategorias.data
-    : respuestaCategorias.data.results || []
-);
+        setCategorias(
+          Array.isArray(respuestaCategorias.data)
+            ? respuestaCategorias.data
+            : respuestaCategorias.data.results || []
+        );
 
       } catch (error) {
         setError('No se pudo cargar el catálogo. Inténtalo nuevamente.');
@@ -64,50 +66,69 @@ setCategorias(
   });
 
   if (cargando) {
-    return <p>Cargando productos...</p>;
+    return <p className="catalogo-mensaje">Cargando productos...</p>;
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return <p className="catalogo-mensaje">{error}</p>;
   }
 
   return (
-    <section>
-      <h2>Catálogo de productos</h2>
+    <section className="catalogo-contenedor">
 
-      <input
-        type="text"
-        placeholder="Buscar producto..."
-        value={busqueda}
-        onChange={(e) => setBusqueda(e.target.value)}
-      />
+      <div className="catalogo-filtros">
+        <input
+          type="text"
+          placeholder="Buscar producto..."
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+        />
 
-      <select
-        value={categoriaSeleccionada}
-        onChange={(e) => setCategoriaSeleccionada(e.target.value)}
-      >
-        <option value="">Todas las categorías</option>
+        <select
+          value={categoriaSeleccionada}
+          onChange={(e) => setCategoriaSeleccionada(e.target.value)}
+        >
+          <option value="">Todas las categorías</option>
 
-        {categorias.map((categoria) => (
-          <option key={categoria.id} value={categoria.id}>
-            {categoria.nombre}
-          </option>
-        ))}
-      </select>
+          {categorias.map((categoria) => (
+            <option key={categoria.id} value={categoria.id}>
+              {categoria.nombre}
+            </option>
+          ))}
+        </select>
+      </div>
 
-      <div>
+      <div className="catalogo-lista">
+
         {productosFiltrados.length === 0 ? (
-          <p>No se encontraron productos.</p>
+          <p className="catalogo-mensaje">
+            No se encontraron productos.
+          </p>
         ) : (
           productosFiltrados.map((producto) => (
-            <article key={producto.id}>
+            <article className="producto-tarjeta" key={producto.id}>
+
+              <div className="producto-icono">
+                ☕
+              </div>
+
               <h3>{producto.nombre}</h3>
 
-              <p>Código: {producto.codigo}</p>
+              <p className="producto-codigo">
+                Código: {producto.codigo}
+              </p>
 
-              <p>Precio: {formatoPrecio(producto.precio)}</p>
+              <p className="producto-precio">
+                {formatoPrecio(producto.precio)}
+              </p>
 
-              <p>
+              <p
+                className={
+                  producto.disponible && producto.stock > 0
+                    ? 'producto-stock'
+                    : 'producto-agotado'
+                }
+              >
                 {producto.disponible && producto.stock > 0
                   ? `Stock disponible: ${producto.stock}`
                   : 'AGOTADO'}
@@ -115,14 +136,17 @@ setCategorias(
 
               {producto.disponible && producto.stock > 0 && (
                 <button
+                  type="button"
                   onClick={() => agregarAlCarrito(producto)}
                 >
                   Agregar al carrito
                 </button>
               )}
+
             </article>
           ))
         )}
+
       </div>
     </section>
   );
