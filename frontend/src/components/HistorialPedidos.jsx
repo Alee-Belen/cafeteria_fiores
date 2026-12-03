@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import api from '../services/api';
 import './HistorialPedidos.css';
 
-function HistorialPedidos() {
+function HistorialPedidos({ actualizar, alCancelar }) {
   const [pedidos, setPedidos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [mensaje, setMensaje] = useState('');
@@ -12,7 +12,6 @@ function HistorialPedidos() {
   const cargarPedidos = async () => {
     try {
       setCargando(true);
-      setMensaje('');
 
       const respuesta = await api.get('mis-pedidos/');
       setPedidos(respuesta.data);
@@ -26,7 +25,7 @@ function HistorialPedidos() {
 
   useEffect(() => {
     cargarPedidos();
-  }, []);
+  }, [actualizar]);
 
   const cancelarPedido = async (pedidoId) => {
     const confirmar = window.confirm(
@@ -43,8 +42,12 @@ function HistorialPedidos() {
         `cancelar-pedido/${pedidoId}/`
       );
 
-      setMensaje(respuesta.data.mensaje);
       await cargarPedidos();
+      setMensaje(respuesta.data.mensaje);
+
+      if (alCancelar) {
+        alCancelar();
+      }
 
     } catch (error) {
       setMensaje(

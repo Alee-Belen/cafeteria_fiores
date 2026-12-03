@@ -11,6 +11,7 @@ function Cliente() {
   const [horaRetiro, setHoraRetiro] = useState('');
   const [observacion, setObservacion] = useState('');
   const [procesando, setProcesando] = useState(false);
+  const [actualizarHistorial, setActualizarHistorial] = useState(0);
 
   const cantidadTotal = carrito.reduce(
     (total, producto) => total + producto.cantidad,
@@ -93,6 +94,9 @@ function Cliente() {
       setHoraRetiro('');
       setObservacion('');
 
+      // Actualizar automáticamente el historial y el catálogo
+      setActualizarHistorial((valor) => valor + 1);
+
     } catch (error) {
       const datosError = error.response?.data;
 
@@ -126,7 +130,10 @@ function Cliente() {
         <section className="cliente-seccion">
           <h2>Nuestro catálogo</h2>
 
-          <Catalogo agregarAlCarrito={agregarAlCarrito} />
+          <Catalogo
+            agregarAlCarrito={agregarAlCarrito}
+            actualizar={actualizarHistorial}
+          />
         </section>
 
         <section className="cliente-seccion cliente-carrito">
@@ -204,7 +211,13 @@ function Cliente() {
 
       <section className="cliente-seccion cliente-historial">
         <h2>Historial de pedidos</h2>
-        <HistorialPedidos />
+
+        <HistorialPedidos
+          actualizar={actualizarHistorial}
+          alCancelar={() =>
+            setActualizarHistorial((valor) => valor + 1)
+          }
+        />
       </section>
 
     </main>

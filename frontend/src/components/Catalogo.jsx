@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import api from '../services/api';
 import './Catalogo.css';
 
-function Catalogo({ agregarAlCarrito }) {
+function Catalogo({ agregarAlCarrito, actualizar }) {
   const [productos, setProductos] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [busqueda, setBusqueda] = useState('');
@@ -31,7 +31,6 @@ function Catalogo({ agregarAlCarrito }) {
             api.get('categorias/'),
           ]);
 
-        // Cargar todos los productos, incluyendo las páginas siguientes.
         let todosLosProductos = [];
         let siguientePagina = respuestaProductos.data;
 
@@ -74,7 +73,7 @@ function Catalogo({ agregarAlCarrito }) {
     };
 
     cargarDatos();
-  }, []);
+  }, [actualizar]);
 
   const productosFiltrados = productos.filter((producto) => {
     const coincideNombre = producto.nombre
