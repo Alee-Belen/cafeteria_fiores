@@ -1,3 +1,187 @@
+# Cafetería Fiores
+
+## Descripción del proyecto
+
+Cafetería Fiores es una aplicación web diseñada para facilitar la gestión de una cafetería. Permite administrar productos, categorías y pedidos mediante una API RESTful y una interfaz desarrollada con React.
+
+El sistema cuenta con dos tipos de usuarios: clientes y encargados. Los clientes pueden consultar el catálogo, realizar pedidos, revisar su historial y cancelar pedidos pendientes. Por otra parte, los encargados pueden administrar productos y categorías, consultar los pedidos y actualizar sus estados.
+
+## Tecnologías utilizadas
+
+- Python
+- Django
+- Django REST Framework
+- SQLite (desarrollo local)
+- PostgreSQL (producción)
+- React
+- JavaScript
+- JWT para autenticación
+
+
+## Requisitos previos
+
+Para ejecutar el proyecto en un entorno local se necesita tener instalado:
+
+- Python 3.14 o una versión compatible.
+- Node.js y npm.
+- Git.
+- Visual Studio Code (opcional, para editar el código).
+
+
+## Instalación del backend
+
+1. Clonar el repositorio:
+
+```bash
+git clone https://github.com/Alee-Belen/cafeteria_fiores.git
+```
+
+2. Ingresar a la carpeta del proyecto:
+
+```bash
+cd cafeteria_fiores
+```
+
+3. Crear el entorno virtual:
+
+```bash
+python -m venv venv
+```
+
+4. Activar el entorno virtual en Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+5. Instalar las dependencias:
+
+```bash
+pip install -r requirements.txt
+```
+
+6. Aplicar las migraciones de la base de datos:
+
+```bash
+python backend/manage.py migrate
+```
+
+
+
+
+## Instalación del frontend
+
+1. Ingresar a la carpeta del frontend:
+
+```bash
+cd frontend
+```
+
+2. Instalar las dependencias:
+
+```bash
+npm install
+```
+
+3. Iniciar el servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+4. Abrir en el navegador la dirección local que muestra Vite, normalmente:
+
+```text
+http://localhost:5173/
+```
+
+Importante: el backend debe estar ejecutándose para que el frontend pueda comunicarse con la API.
+
+
+## Configuración de variables de entorno
+
+Crear un archivo llamado `.env` en la carpeta principal del proyecto (`cafeteria_fiores`).
+
+Agregar las siguientes variables:
+
+```env
+SECRET_KEY=tu_clave_secreta
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+CSRF_TRUSTED_ORIGINS=
+DB_NAME=db.sqlite3
+```
+
+Para el entorno local se utiliza SQLite de forma predeterminada, por lo que no es necesario configurar `DATABASE_URL`.
+
+**Importante:** cada persona debe utilizar su propia clave secreta. El archivo `.env` no debe subirse al repositorio de GitHub, ya que contiene información privada.
+
+
+## Ejecución del proyecto
+
+Para ejecutar la aplicación se deben iniciar el backend y el frontend por separado.
+
+### Iniciar el backend
+
+Desde la carpeta principal del proyecto, ejecutar:
+
+```bash
+python backend/manage.py runserver
+```
+
+El backend estará disponible en:
+
+```text
+http://127.0.0.1:8000/
+```
+
+## Instalación del frontend
+
+1. Ingresar a la carpeta del frontend:
+
+```bash
+cd frontend
+```
+
+2. Instalar las dependencias:
+
+```bash
+npm install
+```
+
+Una vez iniciados ambos servidores, se puede acceder a la aplicación desde el navegador.
+
+
+Importante: necesitas mantener abiertas las dos terminales mientras utilizas la aplicación.
+
+
+
+## Enlaces públicos
+
+La aplicación se encuentra desplegada en los siguientes servicios:
+
+- **Frontend (Vercel):** https://cafeteria-fiores.vercel.app/
+- **Backend (Render):** https://cafeteria-fiores.onrender.com/
+- **API REST:** https://cafeteria-fiores.onrender.com/api/
+
+**Base de datos:** PostgreSQL alojada en Neon.
+
+## Usuarios de prueba
+
+El sistema cuenta con los siguientes usuarios para probar las funcionalidades según el rol:
+
+| Usuario | Rol | Contraseña
+|---|---|
+| encargado | Encargado | qoqsik23
+| cliente1 | Cliente | qoqsik23
+| cliente2 | Cliente | Morgan23
+
+Las contraseñas de prueba se encuentran disponibles para realizar el inicio de sesión en la aplicación.
+
+
+
+
+
 ## Uso de Inteligencia Artificial
 
 Utilice ChatGPT como apoyo durante el desarrollo del proyecto. La IA ayudó a explicar los conceptos, orientar la implementación del código, revisar errores y proponer pruebas.
@@ -64,3 +248,34 @@ Solicité ayuda para implementar las funcionalidades del cliente y del encargado
 
 Proporcionó orientación para implementar la búsqueda y filtros del catálogo, el carrito, la confirmación e historial de pedidos, la cancelación de pedidos pendientes, la creación, edición y eliminación de productos, la actualización de estados de pedidos y la visualización de errores de validación.
 
+### Punto 7: Despliegue de la aplicación
+
+**Resumen del prompt:**
+
+Solicité ayuda para publicar el backend y el frontend de Cafetería Fiores en servicios gratuitos, configurar la conexión con la base de datos, solucionar problemas de despliegue y comprobar que la aplicación funcionara correctamente en línea.
+
+**Respuesta de la IA:**
+
+Proporcionó instrucciones paso a paso para desplegar el backend en Render, conectar la base de datos Neon y publicar el frontend en Vercel. También orientó la configuración de las variables de entorno, CORS, `DEBUG=False` y los comandos necesarios para construir y ejecutar el backend.
+
+Se comprobó el funcionamiento del inicio de sesión para clientes y encargados, la conexión entre el frontend y el backend, el catálogo y la gestión de pedidos.
+
+
+
+
+## API REST – Endpoints disponibles
+
+| Método | Endpoint | Función |
+|---|---|---|
+| POST | `/api/auth/login/` | Iniciar sesión y obtener tokens JWT. |
+| POST | `/api/auth/refresh/` | Renovar el token. |
+| GET | `/api/me/` | Consultar los datos del usuario autenticado. |
+| GET, POST | `/api/categorias/` | Consultar y crear categorías. |
+| GET, POST | `/api/productos/` | Consultar y crear productos. |
+| GET, PUT, PATCH, DELETE | `/api/categorias/{id}/` | Consultar, modificar y eliminar una categoría. |
+| GET, PUT, PATCH, DELETE | `/api/productos/{id}/` | Consultar, modificar y eliminar un producto. |
+| POST | `/api/pedidos/` | Crear un pedido. |
+| GET | `/api/mis-pedidos/` | Consultar el historial del cliente. |
+| POST | `/api/cancelar-pedido/{pedido_id}/` | Cancelar un pedido pendiente. |
+| GET | `/api/pedidos-del-dia/` | Consultar los pedidos del día como encargado. |
+| PATCH | `/api/pedidos/{pedido_id}/estado/` | Cambiar el estado de un pedido. |
