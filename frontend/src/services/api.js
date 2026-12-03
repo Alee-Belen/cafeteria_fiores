@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Dirección de nuestra API Django
-const API_URL = 'http://127.0.0.1:8000/api/';
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/';
 
 // Conexión principal con Django
 const api = axios.create({
