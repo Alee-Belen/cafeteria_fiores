@@ -11,12 +11,16 @@ El sistema cuenta con dos tipos de usuarios: clientes y encargados. Los clientes
 - Python
 - Django
 - Django REST Framework
-- SQLite (desarrollo local)
-- PostgreSQL (producción)
+- SQLite para desarrollo local
+- PostgreSQL para producción
 - React
 - JavaScript
 - JWT para autenticación
-
+- Vite
+- Git y GitHub
+- Render
+- Vercel
+- Neon para la base de datos de producción
 
 ## Requisitos previos
 
@@ -25,84 +29,22 @@ Para ejecutar el proyecto en un entorno local se necesita tener instalado:
 - Python 3.14 o una versión compatible.
 - Node.js y npm.
 - Git.
-- Visual Studio Code (opcional, para editar el código).
+- Visual Studio Code (opcional).
 
+## Clonar el repositorio
 
-## Instalación del backend
-
-1. Clonar el repositorio:
+Ejecutar los siguientes comandos en una terminal:
 
 ```bash
 git clone https://github.com/Alee-Belen/cafeteria_fiores.git
-```
-
-2. Ingresar a la carpeta del proyecto:
-
-```bash
 cd cafeteria_fiores
 ```
-
-3. Crear el entorno virtual:
-
-```bash
-python -m venv venv
-```
-
-4. Activar el entorno virtual en Windows:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-5. Instalar las dependencias:
-
-```bash
-pip install -r requirements.txt
-```
-
-6. Aplicar las migraciones de la base de datos:
-
-```bash
-python backend/manage.py migrate
-```
-
-
-
-
-## Instalación del frontend
-
-1. Ingresar a la carpeta del frontend:
-
-```bash
-cd frontend
-```
-
-2. Instalar las dependencias:
-
-```bash
-npm install
-```
-
-3. Iniciar el servidor de desarrollo:
-
-```bash
-npm run dev
-```
-
-4. Abrir en el navegador la dirección local que muestra Vite, normalmente:
-
-```text
-http://localhost:5173/
-```
-
-Importante: el backend debe estar ejecutándose para que el frontend pueda comunicarse con la API.
-
 
 ## Configuración de variables de entorno
 
 Crear un archivo llamado `.env` en la carpeta principal del proyecto (`cafeteria_fiores`).
 
-Agregar las siguientes variables:
+Agregar la siguiente configuración para el entorno local:
 
 ```env
 SECRET_KEY=tu_clave_secreta
@@ -112,10 +54,53 @@ CSRF_TRUSTED_ORIGINS=
 DB_NAME=db.sqlite3
 ```
 
-Para el entorno local se utiliza SQLite de forma predeterminada, por lo que no es necesario configurar `DATABASE_URL`.
+Cada persona debe utilizar su propia clave secreta.
 
-**Importante:** cada persona debe utilizar su propia clave secreta. El archivo `.env` no debe subirse al repositorio de GitHub, ya que contiene información privada.
+**Importante:** el archivo `.env` contiene información privada y no debe subirse al repositorio de GitHub.
 
+En producción, las variables de entorno se configuran directamente en el servicio de Render.
+
+## Instalación del backend
+
+1. Crear el entorno virtual desde la carpeta principal:
+
+```bash
+python -m venv venv
+```
+
+2. Activar el entorno virtual en Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+3. Instalar las dependencias:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Aplicar las migraciones de la base de datos:
+
+```bash
+python backend/manage.py migrate
+```
+
+## Instalación del frontend
+
+1. Abrir una segunda terminal desde la carpeta principal del proyecto.
+
+2. Ingresar a la carpeta del frontend:
+
+```bash
+cd frontend
+```
+
+3. Instalar las dependencias:
+
+```bash
+npm install
+```
 
 ## Ejecución del proyecto
 
@@ -123,7 +108,7 @@ Para ejecutar la aplicación se deben iniciar el backend y el frontend por separ
 
 ### Iniciar el backend
 
-Desde la carpeta principal del proyecto, ejecutar:
+Desde la carpeta principal del proyecto, con el entorno virtual activado, ejecutar:
 
 ```bash
 python backend/manage.py runserver
@@ -135,26 +120,21 @@ El backend estará disponible en:
 http://127.0.0.1:8000/
 ```
 
-## Instalación del frontend
+### Iniciar el frontend
 
-1. Ingresar a la carpeta del frontend:
-
-```bash
-cd frontend
-```
-
-2. Instalar las dependencias:
+Desde la carpeta `frontend`, ejecutar:
 
 ```bash
-npm install
+npm run dev
 ```
 
-Una vez iniciados ambos servidores, se puede acceder a la aplicación desde el navegador.
+El frontend estará disponible normalmente en:
 
+```text
+http://localhost:5173/
+```
 
-Importante: necesitas mantener abiertas las dos terminales mientras utilizas la aplicación.
-
-
+**Importante:** ambos servidores deben permanecer ejecutándose en sus respectivas terminales mientras se utiliza la aplicación.
 
 ## Enlaces públicos
 
@@ -163,34 +143,29 @@ La aplicación se encuentra desplegada en los siguientes servicios:
 - **Frontend (Vercel):** https://cafeteria-fiores.vercel.app/
 - **Backend (Render):** https://cafeteria-fiores.onrender.com/
 - **API REST:** https://cafeteria-fiores.onrender.com/api/
-
-**Base de datos:** PostgreSQL alojada en Neon.
+- **Base de datos:** PostgreSQL alojada en Neon.
 
 ## Usuarios de prueba
 
-El sistema cuenta con los siguientes usuarios para probar las funcionalidades según el rol:
+El sistema cuenta con dos tipos de usuarios para probar las funcionalidades según el rol:
 
-| Usuario | Rol | Contraseña
+| Usuario | Rol |
 |---|---|
-| encargado | Encargado | qoqsik23
-| cliente1 | Cliente | qoqsik23
-| cliente2 | Cliente | Morgan23
+| encargado | Encargado |
+| cliente1 | Cliente |
+| cliente2 | Cliente |
 
-Las contraseñas de prueba se encuentran disponibles para realizar el inicio de sesión en la aplicación.
-
-
-
-
+Las credenciales de prueba deben compartirse de forma privada y no publicarse en el repositorio.
 
 ## Uso de Inteligencia Artificial
 
-Utilice ChatGPT como apoyo durante el desarrollo del proyecto. La IA ayudó a explicar los conceptos, orientar la implementación del código, revisar errores y proponer pruebas.
+Se utilizó ChatGPT como apoyo durante el desarrollo del proyecto. La IA ayudó a explicar conceptos, orientar la implementación del código, revisar errores y proponer pruebas.
 
 ### Punto 1: Configuración inicial y datos de prueba
 
 **Resumen del prompt:**
 
-Solicite ayuda para configurar el entorno de desarrollo, organizar el proyecto Django, instalar las dependencias necesarias y preparar los datos iniciales de la cafetería.
+Solicité ayuda para configurar el entorno de desarrollo, organizar el proyecto Django, instalar las dependencias necesarias y preparar los datos iniciales de la cafetería.
 
 **Respuesta de la IA:**
 
@@ -200,7 +175,7 @@ Entregó instrucciones paso a paso para configurar Django, preparar las variable
 
 **Resumen del prompt:**
 
-Solicite ayuda para implementar la autenticación mediante JWT y diferenciar los permisos de clientes y encargados.
+Solicité ayuda para implementar la autenticación mediante JWT y diferenciar los permisos de clientes y encargados.
 
 **Respuesta de la IA:**
 
@@ -210,7 +185,7 @@ Explicó cómo configurar los tokens de acceso y actualización, proteger las ru
 
 **Resumen del prompt:**
 
-Solicite ayuda para implementar los endpoints RESTful para administrar categorías y productos, incluyendo operaciones CRUD, filtros y validaciones.
+Solicité ayuda para implementar los endpoints RESTful para administrar categorías y productos, incluyendo operaciones CRUD, filtros y validaciones.
 
 **Respuesta de la IA:**
 
@@ -226,7 +201,7 @@ Solicité ayuda para implementar la gestión de pedidos, considerando las reglas
 
 Me orientó en la creación de los modelos, serializadores, vistas y rutas para gestionar los pedidos. También me ayudó a implementar las validaciones, el cálculo de totales, el control del stock y los permisos según el rol del usuario.
 
-Se verificó la creación de pedidos, el cálculo de los totales, el descuento y la devolución del stock, las restricciones de horario y anticipación, el límite de unidades, la disponibilidad de productos y los permisos según el rol. También se comprobó que los pedidos no puedan avanzar o retroceder incorrectamente entre estados.
+Se verificó la creación de pedidos, el cálculo de los totales, el descuento y la devolución del stock, las restricciones de horario y anticipación, el límite de unidades, la disponibilidad de productos y los permisos según el rol del usuario. También se comprobó que los pedidos no puedan avanzar o retroceder incorrectamente entre estados.
 
 ### Punto 5: Autenticación y navegación en React
 
@@ -260,9 +235,6 @@ Proporcionó instrucciones paso a paso para desplegar el backend en Render, cone
 
 Se comprobó el funcionamiento del inicio de sesión para clientes y encargados, la conexión entre el frontend y el backend, el catálogo y la gestión de pedidos.
 
-
-
-
 ## API REST – Endpoints disponibles
 
 | Método | Endpoint | Función |
@@ -279,3 +251,11 @@ Se comprobó el funcionamiento del inicio de sesión para clientes y encargados,
 | POST | `/api/cancelar-pedido/{pedido_id}/` | Cancelar un pedido pendiente. |
 | GET | `/api/pedidos-del-dia/` | Consultar los pedidos del día como encargado. |
 | PATCH | `/api/pedidos/{pedido_id}/estado/` | Cambiar el estado de un pedido. |
+
+---
+
+**Proyecto:** Cafetería Fiores  
+**Repositorio:** https://github.com/Alee-Belen/cafeteria_fiores.git  
+**Frontend:** Vercel  
+https://cafeteria-fiores.vercel.app/login
+**Backend:** Render
